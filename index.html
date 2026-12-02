@@ -3,197 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connect IBCB — Seja Bem-Vindo!</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>Connect IBCB — Seja bem-vindo!</title>
+  <meta name="description" content="O Connect é o grupo de jovens e adolescentes da Igreja Batista Central de Brasília. Todo sábado, às 19h, no auditório da IBCB. Aqui é o seu lugar!" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Connect IBCB — Seja bem-vindo!" />
+  <meta property="og:description" content="Conectando pessoas a pessoas. Conectando pessoas a Jesus. Todo sábado, 19h, no auditório da IBCB." />
+  <meta property="og:image" content="assets/fotos/camp-2025.jpg" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- ── Nav ── -->
-  <nav>
-    <div class="nav-logo">Connect<span>.</span></div>
-    <ul class="nav-links">
-      <li><a href="#sobre">Quem somos</a></li>
-      <li><a href="#areas">Nossas áreas</a></li>
-      <li><a href="#contato">Participar</a></li>
-    </ul>
-    <a href="#contato" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem;">Quero participar</a>
-  </nav>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- ── Hero ── -->
-  <section class="hero" id="inicio">
-    <div style="position:relative;z-index:1;">
-      <div class="hero-badge">@connect_ibcb</div>
-      <h1>Seja<br/><em>Bem‑Vindo!</em></h1>
-      <p class="hero-sub">Conectando pessoas à pessoas.<br/>Conectando pessoas a Jesus.</p>
-      <p class="hero-tagline">Aqui é o seu lugar!</p>
-      <div class="hero-actions">
-        <a href="#contato" class="btn btn-primary">Preencha o formulário</a>
-        <a href="#sobre" class="btn btn-outline">Conheça o Connect</a>
+  <!-- ── Sprites: logo e ícones ── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 111.75 100">
+      <path fill="currentColor" d="M38.74 0.19L43.82 0.01L48.25 0.31L53.27 1.27L55.75 2.2L51.66 21.7L51.46 22.04L51.26 22.02L48.65 19.62L46.04 18.22L43.42 17.56L40.81 17.37L38.19 17.81L35.78 18.86L33.87 20.29L32.34 21.9L30.64 24.32L29.1 27.33L27.54 31.39L26.56 34.77L25.21 41.61L24.79 45.23L24.69 49.45L25.01 52.87L25.92 55.89L27.54 58.3L29.55 59.8L30.95 60.36L32.76 60.65L36.18 60.44L39.2 59.55L42.22 58.06L47.24 54.77L47.64 54.74L55.18 67.95L55.09 68.35L54.14 69.16L50.66 71.74L47.04 74L42.22 76.31L37.39 77.91L33.77 78.64L30.55 78.97L25.73 78.92L21.1 78.32L17.88 77.53L14.67 76.39L11.45 74.7L9.04 72.99L6.62 70.71L4.25 67.55L2.54 64.33L1.51 61.52L0.56 57.49L0 52.67L0.01 47.64L0.35 43.82L1.5 36.78L2.65 32.36L4.91 26.13L7.4 21.1L9.64 17.54L13.03 13.26L15.98 10.24L18.89 7.82L22.71 5.29L25.94 3.6L30.15 1.95L34.98 0.72ZM68.7 0H92.5L87.98 27.5H111.6L108.56 46H84.94L76.06 100H52.26L61.14 46H36.46L39.5 27.5H64.18Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-scribble" viewBox="0 0 64 44"><path d="M4 10c14-8 34-6 42 8 3 6 4 12 3 20"/><path d="M40 30l9 10 8-12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ── Navegação ── -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="brand" aria-label="Connect IBCB — voltar ao início">
+        <svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="brand__name">connect</span>
+      </a>
+
+      <nav class="nav__menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#sobre">Quem somos</a></li>
+          <li><a href="#sabado">Sábados</a></li>
+          <li><a href="#momentos">Momentos</a></li>
+          <li><a href="#areas">Áreas</a></li>
+        </ul>
+        <a href="#participar" class="btn btn--sm">Quero participar</a>
+        <p class="nav__note marker">te vejo sábado!</p>
+      </nav>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ── Hero: foto de ponta a ponta ── -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/fotos/camp-2025.jpg" alt="" width="1600" height="1066" fetchpriority="high" />
       </div>
-      <div class="hero-info">
-        <div class="hero-info-item">
-          <span class="label">Quando</span>
-          <span class="value">Todo Sábado</span>
+
+      <div class="container hero__content">
+        <p class="tag hero__tag" data-reveal>(jovens &amp; adolescentes da ibcb)</p>
+        <p class="hero__hello marker" data-reveal style="--d:.1s">seja bem-vindo!</p>
+        <h1 class="wordmark" data-reveal style="--d:.05s">
+          <span class="sr-only">Connect IBCB</span>
+          <span aria-hidden="true">CONNEC<span class="cross wordmark__cross"></span></span>
+        </h1>
+        <p class="hero__lead" data-reveal style="--d:.2s">
+          Conectando pessoas a pessoas.<br />
+          Conectando pessoas a Jesus.
+          <strong>Aqui é o seu lugar.</strong>
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.28s">
+          <a href="#participar" class="btn">
+            Quero participar
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a href="#momentos" class="btn btn--white">Ver a galera</a>
         </div>
-        <div class="hero-info-item">
-          <span class="label">Horário</span>
-          <span class="value">19:00</span>
+      </div>
+
+      <a class="hero__scroll" href="#manifesto" aria-label="Rolar para o conteúdo">
+        <span class="tag">(rola pra baixo)</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
+      <div class="badge" aria-hidden="true">
+        <svg class="badge__ring" viewBox="0 0 120 120">
+          <defs><path id="badgeCircle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+          <text><textPath href="#badgeCircle" textLength="274" lengthAdjust="spacing">todo sábado • 19h • auditório ibcb •</textPath></text>
+        </svg>
+        <span class="cross badge__cross"></span>
+      </div>
+    </section>
+
+    <!-- ── Manifesto ── -->
+    <section class="manifesto" id="manifesto">
+      <div class="container">
+        <p class="manifesto__text" data-reveal>
+          Somos o grupo de <span class="hl hl--dark">jovens e adolescentes</span> da Igreja Batista Central de Brasília. Apaixonados por Jesus, comprometidos em crescer na fé e em viver em comunhão.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Fitas cruzadas ── -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tapes__band tapes__band--white">
+        <div class="tapes__track tapes__track--rev">
+          <div class="tapes__group"><span>aqui é o seu lugar</span><i class="cross"></i><span>todo sábado 19h</span><i class="cross"></i><span>auditório da ibcb</span><i class="cross"></i></div>
+          <div class="tapes__group"><span>aqui é o seu lugar</span><i class="cross"></i><span>todo sábado 19h</span><i class="cross"></i><span>auditório da ibcb</span><i class="cross"></i></div>
         </div>
-        <div class="hero-info-item">
-          <span class="label">Onde</span>
-          <span class="value">Auditório da IBCB</span>
+      </div>
+      <div class="tapes__band tapes__band--yellow">
+        <div class="tapes__track">
+          <div class="tapes__group"><span>Conectando pessoas a pessoas</span><i class="cross"></i><span>Conectando pessoas a Jesus</span><i class="cross"></i></div>
+          <div class="tapes__group"><span>Conectando pessoas a pessoas</span><i class="cross"></i><span>Conectando pessoas a Jesus</span><i class="cross"></i></div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ── Quem Somos ── -->
-  <section class="about" id="sobre">
-    <div class="container">
-      <span class="section-label">Conheça a gente</span>
-      <h2 class="section-title">Quem <span style="color:var(--green)">Somos?</span></h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            Somos o grupo de jovens e adolescentes da <strong>Igreja Batista Central de Brasília</strong>.
-          </p>
-          <p>
-            Somos apaixonados por Jesus, comprometidos em crescer na fé e em viver em comunhão.
-          </p>
-          <p>
-            Aqui, encontramos um ambiente de amizade, adoração e transformação, onde cada um pode se conectar com Jesus, uns com os outros e com o seu chamado.
-          </p>
-          <a href="#contato" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block;">Venha fazer parte!</a>
+    <!-- ── Quem somos ── -->
+    <section class="section sobre" id="sobre">
+      <div class="container sobre__grid">
+        <div class="sobre__photos">
+          <figure class="polaroid polaroid--galera tape" data-reveal="drop" style="--r:-3deg">
+            <img src="assets/fotos/galera.jpg" alt="Grupo do Connect reunido e sorrindo no auditório" width="1600" height="1066" loading="lazy" />
+            <figcaption>essa é a galera!</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--zoeira tape tape--yellow" data-reveal="drop" style="--r:5deg; --d:.15s">
+            <img src="assets/fotos/zoeira.jpg" alt="Jovem do Connect fazendo careta para a foto" width="1600" height="1066" loading="lazy" />
+            <figcaption>tem zoeira também</figcaption>
+          </figure>
+          <span class="burst" aria-hidden="true">vem!</span>
         </div>
-        <div>
-          <div class="about-highlight" style="margin-bottom:1rem;">
-            <h3>🎯 Nosso Propósito</h3>
-            <p>
-              Aqui, encontramos um ambiente de amizade, adoração e transformação, onde cada um pode se conectar com Jesus, uns com os outros e com o seu chamado.
-            </p>
-          </div>
-          <div class="about-highlight" style="background:linear-gradient(135deg,#b08000,#feb103);">
-            <h3>💬 Isso é ser Connect!</h3>
-            <p>
-              Venha fazer parte de uma comunidade que cresce junto, adora junto e vive a fé de verdade.
-            </p>
-          </div>
+
+        <div class="sobre__text">
+          <p class="tag" data-reveal>(quem somos)</p>
+          <h2 class="sobre__title" data-reveal>Um ambiente de <span class="hl">amizade, adoração</span> e transformação.</h2>
+          <p class="sobre__p" data-reveal>Aqui ninguém fica de fora. Cada um pode se conectar com Jesus, uns com os outros e com o seu chamado.</p>
+          <p class="sobre__sign marker" data-reveal>isso é ser connect!</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Nossas Áreas ── -->
-  <section class="areas" id="areas">
-    <div class="container">
-      <div class="areas-intro">
-        <span class="section-label">Onde você se encaixa?</span>
-        <h2 class="section-title">Nossas <span style="color:var(--yellow)">Áreas</span></h2>
-        <p>O Connect é formado por pessoas com diferentes dons e chamados. Conheça nossas áreas e descubra onde você pode servir.</p>
+      <div class="container conexoes">
+        <p class="tag" data-reveal>(aqui você se conecta…)</p>
+        <ol class="conexoes__list">
+          <li class="conexao" data-reveal>
+            <span class="conexao__num">01</span>
+            <span class="conexao__big">com Jesus</span>
+            <span class="conexao__desc">Apaixonados por Ele e crescendo na fé, juntos.</span>
+          </li>
+          <li class="conexao" data-reveal>
+            <span class="conexao__num">02</span>
+            <span class="conexao__big">uns com os outros</span>
+            <span class="conexao__desc">Amizade, adoração e comunhão de verdade.</span>
+          </li>
+          <li class="conexao" data-reveal>
+            <span class="conexao__num">03</span>
+            <span class="conexao__big">com o seu chamado</span>
+            <span class="conexao__desc">Descubra seus dons e sirva em uma das <a href="#areas">nossas áreas</a>.</span>
+          </li>
+        </ol>
       </div>
-      <div class="areas-grid">
+    </section>
 
-        <div class="area-card">
-          <div class="area-icon">🙌</div>
-          <h3>Recepção</h3>
-          <p>Recebe e acolhe cada pessoa com alegria, fazendo com que todos se sintam parte da família IBCB.</p>
+    <!-- ── Encontro (bloco chapado) ── -->
+    <section class="encontro" id="sabado">
+      <div class="container encontro__grid">
+        <div class="encontro__text">
+          <p class="tag" data-reveal>(cola com a gente)</p>
+          <h2 class="encontro__big" data-reveal>
+            <span>todo sábado</span>
+            <span class="encontro__hora">19h</span>
+          </h2>
+          <p class="encontro__where" data-reveal>Auditório da IBCB · Igreja Batista Central de Brasília</p>
+          <div class="encontro__actions" data-reveal>
+            <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Batista+Central+de+Bras%C3%ADlia" target="_blank" rel="noopener">
+              Como chegar
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            </a>
+            <a class="btn btn--white" href="#participar">Quero participar</a>
+          </div>
         </div>
-
-        <div class="area-card">
-          <div class="area-icon">🎵</div>
-          <h3>Connect Music</h3>
-          <p>Conduz a adoração através da música, criando um ambiente de encontro com Deus.</p>
-        </div>
-
-        <div class="area-card">
-          <div class="area-icon">📸</div>
-          <h3>Mídias</h3>
-          <p>Registra e divulga os nossos momentos de comunhão e cuida de nossas redes sociais, levando a mensagem para dentro e fora da igreja.</p>
-        </div>
-
-        <div class="area-card">
-          <div class="area-icon">🙏</div>
-          <h3>Pray</h3>
-          <p>Sustenta o ministério em oração, intercedendo pelos jovens.</p>
-        </div>
-
-        <div class="area-card">
-          <div class="area-icon">🎉</div>
-          <h3>Eventos</h3>
-          <p>Planeja e organiza programações que fortalecem a nossa fé e comunhão.</p>
-        </div>
-
-        <div class="area-card">
-          <div class="area-icon">🖥️</div>
-          <h3>Projeção</h3>
-          <p>Auxilia nos cultos e eventos com o suporte visual, garantindo clareza e organização.</p>
-        </div>
-
-        <div class="area-card">
-          <div class="area-icon">📋</div>
-          <h3>Secretaria</h3>
-          <p>Responsável por cuidar da parte administrativa, organizando informações e apoiando a liderança.</p>
-        </div>
-
+        <figure class="polaroid encontro__photo tape" data-reveal="drop" style="--r:4deg">
+          <img src="assets/fotos/onibus.jpg" alt="Meninas do Connect sorrindo dentro do ônibus" width="1600" height="1200" loading="lazy" />
+          <figcaption>partiu!</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── CTA + Formulário ── -->
-  <section class="cta-section" id="contato">
-    <div class="container">
-      <div class="cta-inner">
-
-        <div class="cta-left">
-          <span class="section-label">Vamos nos conectar</span>
-          <h2>Venha <span>fazer parte!</span></h2>
-          <p>
-            Preencha o formulário ao lado para mantermos contato com você. Será uma alegria te receber!
+    <!-- ── Momentos ── -->
+    <section class="section momentos" id="momentos">
+      <div class="container">
+        <div class="momentos__head">
+          <h2 class="mega mega--outline" data-reveal>momentos</h2>
+          <p class="momentos__note marker" data-reveal style="--d:.1s">
+            os melhores rolês
+            <svg class="scribble" aria-hidden="true"><use href="#i-scribble"/></svg>
           </p>
-          <div class="cta-details">
-            <div class="cta-detail">
-              <div class="cta-detail-icon">📅</div>
-              <span>Todo Sábado às 19:00</span>
-            </div>
-            <div class="cta-detail">
-              <div class="cta-detail-icon">📍</div>
-              <span>Auditório da IBCB, Brasília</span>
-            </div>
-            <div class="cta-detail">
-              <div class="cta-detail-icon">📱</div>
-              <span>
-                <a href="https://instagram.com/connect_ibcb" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:none;">@connect_ibcb</a>
-              </span>
-            </div>
+        </div>
+
+        <div class="wall">
+          <figure class="polaroid w1 tape" data-reveal="drop" style="--r:-2.5deg">
+            <img src="assets/fotos/oracao-connect.jpg" alt="Jovens orando abraçados em frente ao telão do Connect" width="1066" height="1600" loading="lazy" />
+            <figcaption>oração junto</figcaption>
+          </figure>
+          <figure class="polaroid w2" data-reveal="drop" style="--r:1.5deg; --d:.1s">
+            <img src="assets/fotos/noite-ao-ar-livre.jpg" alt="Encontro do Connect ao ar livre à noite, com varal de luzes" width="1600" height="1066" loading="lazy" />
+            <figcaption>noite sob as luzes</figcaption>
+          </figure>
+          <figure class="polaroid w3 tape tape--yellow" data-reveal="drop" style="--r:2deg">
+            <img src="assets/fotos/abraco.jpg" alt="Duas jovens abraçadas em um momento de oração" width="1600" height="1066" loading="lazy" />
+            <figcaption>cuidando uma da outra</figcaption>
+          </figure>
+          <figure class="polaroid w4" data-reveal="drop" style="--r:-1.5deg; --d:.1s">
+            <img src="assets/fotos/um-pelo-outro.jpg" alt="Jovem orando com a mão no ombro de um amigo" width="1600" height="1066" loading="lazy" />
+            <figcaption>um pelo outro</figcaption>
+          </figure>
+          <figure class="polaroid w5 tape" data-reveal="drop" style="--r:-1deg">
+            <img src="assets/fotos/tonight-show.jpg" alt="Bate-papo The Tonight Show com a liderança do Connect no palco" width="1600" height="1066" loading="lazy" />
+            <figcaption>tonight show c/ a liderança</figcaption>
+          </figure>
+          <figure class="polaroid w6" data-reveal="drop" style="--r:2.5deg; --d:.1s">
+            <img src="assets/fotos/noite-galera.jpg" alt="Galera sentada em cangas ouvindo a mensagem à noite" width="1600" height="1066" loading="lazy" />
+            <figcaption>a galera toda</figcaption>
+          </figure>
+        </div>
+
+        <a class="insta-link" href="https://instagram.com/connect_ibcb" target="_blank" rel="noopener" data-reveal>
+          <span class="tag">(mais no insta)</span>
+          <span class="insta-link__handle">@connect_ibcb</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Áreas ── -->
+    <section class="section areas" id="areas">
+      <div class="container">
+        <div class="areas__head">
+          <div>
+            <p class="tag" data-reveal>(onde você se encaixa?)</p>
+            <h2 class="mega" data-reveal>nossas áreas</h2>
+          </div>
+          <div class="areas__intro" data-reveal style="--d:.1s">
+            <p>O Connect é formado por pessoas com diferentes dons e chamados. Descubra onde você pode servir.</p>
+            <p class="marker areas__note">tem lugar pra você!</p>
           </div>
         </div>
 
-        <div class="form-card">
-          <h3>Fique por dentro 👋</h3>
+        <ol class="areas__list">
+          <li class="area" data-reveal>
+            <span class="area__num">/01</span>
+            <h3 class="area__name">Recepção</h3>
+            <p class="area__desc">Recebe e acolhe cada pessoa com alegria, fazendo com que todos se sintam parte da família IBCB.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/02</span>
+            <h3 class="area__name">Connect Music</h3>
+            <p class="area__desc">Conduz a adoração através da música, criando um ambiente de encontro com Deus.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/03</span>
+            <h3 class="area__name">Mídias</h3>
+            <p class="area__desc">Registra e divulga nossos momentos de comunhão e cuida das redes sociais, levando a mensagem para dentro e fora da igreja.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/04</span>
+            <h3 class="area__name">Pray</h3>
+            <p class="area__desc">Sustenta o ministério em oração, intercedendo pelos jovens.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/05</span>
+            <h3 class="area__name">Eventos</h3>
+            <p class="area__desc">Planeja e organiza programações que fortalecem a nossa fé e comunhão.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/06</span>
+            <h3 class="area__name">Projeção</h3>
+            <p class="area__desc">Auxilia nos cultos e eventos com o suporte visual, garantindo clareza e organização.</p>
+          </li>
+          <li class="area" data-reveal>
+            <span class="area__num">/07</span>
+            <h3 class="area__name">Secretaria</h3>
+            <p class="area__desc">Cuida da parte administrativa, organizando informações e apoiando a liderança.</p>
+          </li>
+        </ol>
+
+        <div class="areas__cta" data-reveal>
+          <p><strong>Ainda não sabe onde se encaixa?</strong> De boa! Marca “Ainda não sei” no formulário que a gente te ajuda a descobrir.</p>
+          <a href="#participar" class="btn btn--ink">
+            Quero servir
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Participar ── -->
+    <section class="section participar" id="participar">
+      <div class="container participar__grid">
+        <div class="participar__text">
+          <p class="tag" data-reveal>(bora?)</p>
+          <h2 class="mega" data-reveal>venha fazer <span class="hl hl--dark">parte!</span></h2>
+          <p class="participar__lead" data-reveal>Preenche aí pra gente manter contato com você. Vai ser uma alegria te receber!</p>
+
+          <dl class="info" data-reveal>
+            <div><dt>quando</dt><dd>Todo sábado, às 19h</dd></div>
+            <div>
+              <dt>onde</dt>
+              <dd>Auditório da IBCB · <a href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Batista+Central+de+Bras%C3%ADlia" target="_blank" rel="noopener">como chegar ↗</a></dd>
+            </div>
+            <div><dt>insta</dt><dd><a href="https://instagram.com/connect_ibcb" target="_blank" rel="noopener">@connect_ibcb</a></dd></div>
+          </dl>
+
+          <p class="participar__note marker" data-reveal>
+            te esperamos!
+            <svg class="scribble scribble--flip" aria-hidden="true"><use href="#i-scribble"/></svg>
+          </p>
+        </div>
+
+        <div class="ficha tape tape--yellow" data-reveal style="--d:.1s">
           <form id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
+            <h3 class="ficha__title">Fica por dentro</h3>
+            <p class="ficha__sub">Só 4 coisinhas. Leva menos de um minuto.</p>
+
+            <div class="field-row">
+              <div class="field">
                 <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required />
+                <p class="field__error" id="nome-erro"></p>
               </div>
-              <div class="form-group">
+              <div class="field">
                 <label for="idade">Idade</label>
-                <input type="number" id="idade" name="idade" placeholder="Ex: 18" min="10" max="35" required />
+                <input type="number" id="idade" name="idade" placeholder="18" min="10" max="35" inputmode="numeric" required />
+                <p class="field__error" id="idade-erro"></p>
               </div>
             </div>
-            <div class="form-group">
+
+            <div class="field">
               <label for="whatsapp">WhatsApp</label>
-              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(61) 9 0000-0000" required />
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(61) 90000-0000" autocomplete="tel-national" inputmode="tel" required />
+              <p class="field__error" id="whatsapp-erro"></p>
             </div>
-            <div class="form-group">
-              <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="seu@email.com" />
-            </div>
-            <div class="form-group">
+
+            <div class="field">
               <label for="area">Área de interesse</label>
-              <select id="area" name="area">
-                <option value="">Selecione uma área...</option>
+              <select id="area" name="area" required>
+                <option value="">Escolhe uma área…</option>
                 <option>Recepção</option>
                 <option>Connect Music</option>
                 <option>Mídias</option>
@@ -203,35 +368,56 @@
                 <option>Secretaria</option>
                 <option>Ainda não sei</option>
               </select>
+              <p class="field__error" id="area-erro"></p>
             </div>
-            <div class="form-group">
-              <label for="mensagem">Mensagem (opcional)</label>
-              <textarea id="mensagem" name="mensagem" placeholder="Conte um pouco sobre você..."></textarea>
-            </div>
-            <button type="submit" class="form-submit">Quero participar!</button>
+
+            <button type="submit" class="btn btn--ink btn--block">
+              Quero participar!
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="ficha__note">Usamos seus dados só pra entrar em contato com você.</p>
           </form>
-          <div class="form-success" id="formSuccess">
-            <div class="check">🎉</div>
-            <h4>Recebemos seu contato!</h4>
-            <p>Em breve a equipe do Connect vai entrar em contato com você. Te esperamos todo sábado às 19h!</p>
+
+          <div class="form-success" id="formSuccess" tabindex="-1" hidden>
+            <span class="cross form-success__cross" aria-hidden="true"></span>
+            <h3>Recebemos seu contato!</h3>
+            <p>Em breve alguém do Connect vai falar com você. Te esperamos no sábado, às 19h!</p>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Footer ── -->
-  <footer>
-    <div class="footer-logo">Connect<span>.</span></div>
-    <div class="footer-social">
-      Siga a gente: <a href="https://instagram.com/connect_ibcb" target="_blank" rel="noopener">@connect_ibcb</a>
+  </main>
+
+  <!-- ── Rodapé ── -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand" aria-label="Connect IBCB — voltar ao início">
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand__name">connect</span>
+        </a>
+        <p>Jovens e adolescentes da Igreja Batista Central de Brasília.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#sobre">Quem somos</a></li>
+        <li><a href="#momentos">Momentos</a></li>
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#participar">Participar</a></li>
+      </ul>
+      <ul class="footer__links">
+        <li>Todo sábado · 19h</li>
+        <li>Auditório da IBCB</li>
+        <li><a href="https://instagram.com/connect_ibcb" target="_blank" rel="noopener">@connect_ibcb ↗</a></li>
+      </ul>
     </div>
-    <p>Igreja Batista Central de Brasília — Grupo de Jovens e Adolescentes</p>
-    <p style="margin-top:0.25rem;">Todo Sábado • 19:00 • Auditório da IBCB</p>
+    <div class="footer__word" aria-hidden="true">CONNEC<span class="cross"></span></div>
+    <div class="container footer__bottom">
+      <p>© <span id="ano">2026</span> Connect IBCB</p>
+      <p>Conectando pessoas a pessoas. Conectando pessoas a Jesus.</p>
+    </div>
   </footer>
 
   <script src="main.js"></script>
-
 </body>
 </html>
