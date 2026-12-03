@@ -41,9 +41,32 @@ if ('IntersectionObserver' in window) {
 }
 
 // ── Formulário ──
+
+// URL do "App da Web" do Google Apps Script que grava na planilha.
+// Passo a passo em planilha/COMO-CONFIGURAR.md. Enquanto estiver vazia,
+// o formulário funciona mas os dados só aparecem no console do navegador.
+const PLANILHA_URL = '';
+
 const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
+const formErro = document.getElementById('form-erro');
 const whatsapp = document.getElementById('whatsapp');
+const nascimento = document.getElementById('nascimento');
+
+// Não deixa escolher data no futuro
+const hoje = new Date();
+nascimento.max = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+
+function idadeEm(iso) {
+  const [ano, mes, dia] = iso.split('-').map(Number);
+  const agora = new Date();
+  let idade = agora.getFullYear() - ano;
+  const mesAtual = agora.getMonth() + 1;
+  if (mesAtual < mes || (mesAtual === mes && agora.getDate() < dia)) idade--;
+  return idade;
+}
+
+const paraBR = (iso) => iso.split('-').reverse().join('/');
 
 // Máscara: (61) 98765-4321
 whatsapp.addEventListener('input', () => {
@@ -57,7 +80,11 @@ whatsapp.addEventListener('input', () => {
 
 const rules = {
   nome:     (v) => v.trim().length >= 2 || 'Conta pra gente o seu nome.',
-  idade:    (v) => (v !== '' && +v >= 10 && +v <= 35) || 'Informe uma idade entre 10 e 35.',
+  nascimento: (v) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 'Informe sua data de nascimento.';
+    const idade = idadeEm(v);
+    return (idade >= 5 && idade <= 100) || 'Confere a data de nascimento.';
+  },
   whatsapp: (v) => v.replace(/\D/g, '').length >= 10 || 'Informe o WhatsApp com DDD.',
   area:     (v) => v !== '' || 'Escolhe uma área (ou “Ainda não sei”).',
 };
@@ -77,32 +104,73 @@ function validate(name) {
 // Revalida enquanto a pessoa corrige um campo com erro
 Object.keys(rules).forEach((name) => {
   const field = form.elements[name];
-  field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', () => {
-    if (form.elements[name].getAttribute('aria-invalid') === 'true') validate(name);
+  const evento = field.tagName === 'SELECT' || field.type === 'date' ? 'change' : 'input';
+  field.addEventListener(evento, () => {
+    if (field.getAttribute('aria-invalid') === 'true') validate(name);
   });
 });
 
-// TODO: conectar a um destino real (Google Forms/Sheets, Formspree, e-mail…).
-// Hoje os dados não são enviados para lugar nenhum.
+// Envia para o Google Apps Script. "no-cors" porque o Apps Script responde
+// por redirecionamento; a linha é gravada mesmo sem a página ler a resposta.
 async function enviarCadastro(dados) {
-  console.info('Cadastro Connect:', dados);
+  if (!PLANILHA_URL) {
+    console.warn('Planilha ainda não configurada (PLANILHA_URL vazio). Cadastro:', dados);
+    return;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    await fetch(PLANILHA_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(dados),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function mostrarSucesso() {
+  form.hidden = true;
+  success.hidden = false;
+  success.focus();
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  formErro.textContent = '';
+
   const invalid = Object.keys(rules).filter((name) => !validate(name));
   if (invalid.length) {
     form.elements[invalid[0]].focus();
     return;
   }
 
-  const button = form.querySelector('[type="submit"]');
-  button.disabled = true;
-  await enviarCadastro(Object.fromEntries(new FormData(form)));
+  // Campo invisível preenchido = robô. Finge que deu certo e não envia.
+  if (form.elements.site.value) return mostrarSucesso();
 
-  form.hidden = true;
-  success.hidden = false;
-  success.focus();
+  const dados = {
+    nome: form.elements.nome.value.trim(),
+    nascimento: paraBR(nascimento.value),
+    idade: String(idadeEm(nascimento.value)),
+    whatsapp: whatsapp.value.trim(),
+    area: form.elements.area.value,
+  };
+
+  const button = form.querySelector('[type="submit"]');
+  const textoOriginal = button.innerHTML;
+  button.disabled = true;
+  button.textContent = 'Enviando…';
+
+  try {
+    await enviarCadastro(dados);
+    mostrarSucesso();
+  } catch {
+    formErro.textContent = 'Não deu pra enviar agora. Confere sua internet e tenta de novo.';
+    button.disabled = false;
+    button.innerHTML = textoOriginal;
+  }
 });
 
 // ── Ano no rodapé ──
