@@ -474,12 +474,14 @@ button, input, select, textarea { font: inherit; }
 .w7  { grid-column: 9 / span 4; }
 .w8  { grid-column: 1 / span 7; }
 .w9  { grid-column: 8 / span 5; margin-top: 2rem; }
-.w10 { grid-column: 1 / span 7; }
-.w11 { grid-column: 8 / span 5; margin-top: 1.5rem; }
+.w10 { grid-column: 1 / span 5; margin-top: 1rem; }
+.w11 { grid-column: 6 / span 7; }
+.w12 { grid-column: 1 / span 7; }
+.w13 { grid-column: 8 / span 5; margin-top: 1.5rem; }
 .w1 img, .w5 img, .w6 img, .w7 img { aspect-ratio: 4 / 5; }
 .w2 img { aspect-ratio: 16 / 10; }
-.w4 img, .w8 img, .w10 img { aspect-ratio: 16 / 9; }
-.w3 img, .w9 img, .w11 img { aspect-ratio: 4 / 3; }
+.w4 img, .w8 img, .w11 img, .w12 img { aspect-ratio: 16 / 9; }
+.w3 img, .w9 img, .w10 img, .w13 img { aspect-ratio: 4 / 3; }
 
 .insta-link {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.25rem;

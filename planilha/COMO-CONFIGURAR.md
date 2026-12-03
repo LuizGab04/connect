@@ -1,22 +1,21 @@
-# Ligar o formulário do site a uma planilha
+# Ligar o formulário do site à planilha do Connect
 
-Cada pessoa que preencher o "Fica por dentro" vira uma linha nova na planilha,
-com: data do envio, nome, data de nascimento, idade, WhatsApp e área de interesse.
+Cada pessoa que preencher o "Fica por dentro" vira uma linha nova na aba **Cadastros**
+da planilha do Connect, com: data do envio, nome, data de nascimento, idade, WhatsApp e área.
 
-Usa Google Planilhas + Apps Script (grátis). Dá pra baixar como Excel quando quiser.
+Planilha: <https://docs.google.com/spreadsheets/d/17X4bIScqwTJ5QqkNMVWToYNnEuVQ7tHjnIRvVqRZagQ/edit>
 
-## 1. Criar a planilha
+A aba **Cadastros** é criada sozinha no primeiro envio, então nada do que já existe na planilha é mexido.
+Faça os passos abaixo com uma conta que **pode editar** essa planilha.
 
-1. Entre com a conta Google do Connect (ou de quem vai cuidar dos cadastros).
-2. Abra <https://sheets.new> e dê um nome, por exemplo **Cadastros Connect**.
+## 1. Colar o script
 
-## 2. Colar o script
+1. Abra a planilha acima.
+2. Vá em **Extensões → Apps Script**.
+3. Apague o que estiver lá e cole todo o conteúdo de [`apps-script.gs`](apps-script.gs).
+4. Clique no ícone de salvar (💾).
 
-1. Na planilha, vá em **Extensões → Apps Script**.
-2. Apague o que estiver lá e cole todo o conteúdo de [`apps-script.gs`](apps-script.gs).
-3. Clique no ícone de salvar (💾).
-
-## 3. Publicar como app da Web
+## 2. Publicar como app da Web
 
 1. No canto superior direito: **Implantar → Nova implantação**.
 2. Em "Selecione o tipo", clique na engrenagem e escolha **App da Web**.
@@ -25,10 +24,10 @@ Usa Google Planilhas + Apps Script (grátis). Dá pra baixar como Excel quando q
    - **Quem pode acessar:** Qualquer pessoa
 4. Clique em **Implantar** e autorize com a sua conta.
    - Se aparecer "O Google não verificou este app", clique em **Avançado → Acessar (não seguro)**.
-     É normal: o app é seu e só grava nesta planilha.
+     É normal: o app é de vocês e só grava nessa planilha.
 5. Copie a **URL do app da Web** (termina em `/exec`).
 
-## 4. Colar a URL no site
+## 3. Colar a URL no site
 
 No arquivo `main.js`, troque a linha:
 
@@ -42,16 +41,16 @@ por:
 const PLANILHA_URL = 'https://script.google.com/macros/s/SEU_CODIGO/exec';
 ```
 
-## 5. Testar
+## 4. Testar
 
 1. Abra a URL `/exec` no navegador: deve aparecer `"Connect IBCB — planilha conectada."`.
-2. Preencha o formulário do site. Em alguns segundos aparece uma linha na aba **Cadastros**.
+2. Preencha o formulário do site. Em alguns segundos aparece a aba **Cadastros** com a linha nova.
 
 ## Dúvidas comuns
 
 - **Mudei o script e nada mudou?** Vá em **Implantar → Gerenciar implantações → editar (lápis) →
   Versão: Nova versão → Implantar**. A URL continua a mesma.
 - **Quero no Excel:** na planilha, **Arquivo → Fazer download → Microsoft Excel (.xlsx)**.
-  (Gravar direto no Excel Online exige o Power Automate com conector pago, por isso usamos o Google.)
+- **Quero gravar em outra aba:** troque `const ABA = 'Cadastros';` no script e publique uma nova versão.
 - **Privacidade:** a planilha tem dados de adolescentes (nome, nascimento, WhatsApp).
   Compartilhe só com a liderança e não deixe o link público.

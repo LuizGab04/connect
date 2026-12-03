@@ -5,6 +5,11 @@
  * Passo a passo completo em COMO-CONFIGURAR.md (mesma pasta).
  */
 
+// Planilha do Connect que recebe os cadastros
+// https://docs.google.com/spreadsheets/d/17X4bIScqwTJ5QqkNMVWToYNnEuVQ7tHjnIRvVqRZagQ/edit
+const PLANILHA_ID = '17X4bIScqwTJ5QqkNMVWToYNnEuVQ7tHjnIRvVqRZagQ';
+
+// Aba onde as linhas entram (é criada sozinha, com cabeçalho, se não existir)
 const ABA = 'Cadastros';
 const COLUNAS = ['Recebido em', 'Nome', 'Data de nascimento', 'Idade', 'WhatsApp', 'Área de interesse'];
 
@@ -18,7 +23,7 @@ function doPost(e) {
     // Campo invisível do formulário: se veio preenchido, é robô.
     if (p.site) return resposta({ ok: true });
 
-    const planilha = SpreadsheetApp.getActiveSpreadsheet();
+    const planilha = SpreadsheetApp.openById(PLANILHA_ID);
     const aba = planilha.getSheetByName(ABA) || planilha.insertSheet(ABA);
 
     if (aba.getLastRow() === 0) {
