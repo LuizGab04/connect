@@ -12,8 +12,9 @@ Faça os passos abaixo com uma conta que **pode editar** essa planilha.
 
 1. Abra a planilha acima.
 2. Vá em **Extensões → Apps Script**.
-3. Apague o que estiver lá e cole todo o conteúdo de [`apps-script.gs`](apps-script.gs).
-4. Clique no ícone de salvar (💾).
+3. Na lista de arquivos à esquerda, deixe **só um arquivo** (`Código.gs`). Se tiver outros, apague.
+4. Apague tudo o que estiver no `Código.gs` e cole todo o conteúdo de [`apps-script.gs`](apps-script.gs).
+5. Clique no ícone de salvar (💾).
 
 ## 2. Publicar como app da Web
 
@@ -24,7 +25,10 @@ Faça os passos abaixo com uma conta que **pode editar** essa planilha.
    - **Quem pode acessar:** Qualquer pessoa
 4. Clique em **Implantar** e autorize com a sua conta.
    - Se aparecer "O Google não verificou este app", clique em **Avançado → Acessar (não seguro)**.
-     É normal: o app é de vocês e só grava nessa planilha.
+     É normal: o "app" é esse script de vocês, que o Google não revisa.
+   - A permissão pedida deve ser **só para esta planilha** ("planilhas em que este app está instalado").
+     Se aparecer "enviar e-mail", "conectar a serviço externo" ou "todas as suas planilhas",
+     **cancele**: tem outro código no projeto. Volte ao passo 1.3.
 5. Copie a **URL do app da Web** (termina em `/exec`).
 
 ## 3. Colar a URL no site
@@ -45,6 +49,13 @@ const PLANILHA_URL = 'https://script.google.com/macros/s/SEU_CODIGO/exec';
 
 1. Abra a URL `/exec` no navegador: deve aparecer `"Connect IBCB — planilha conectada."`.
 2. Preencha o formulário do site. Em alguns segundos aparece a aba **Cadastros** com a linha nova.
+
+## Quem consegue ver a planilha?
+
+- **Só quem vocês compartilharem**, como hoje. Publicar o script não muda o compartilhamento.
+- "Quem pode acessar: Qualquer pessoa" quer dizer que qualquer pessoa pode **enviar o formulário**
+  (que só adiciona uma linha na aba Cadastros). Ninguém consegue ler, editar ou apagar nada por ele.
+- O script nunca devolve dados da planilha para o site: a resposta é só "ok".
 
 ## Dúvidas comuns
 

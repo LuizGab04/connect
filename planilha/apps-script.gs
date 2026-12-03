@@ -1,15 +1,17 @@
 /**
  * Connect IBCB — recebe os cadastros do site e grava na planilha.
  *
- * Cole este código em Extensões → Apps Script, dentro da planilha.
+ * Cole este código em Extensões → Apps Script, DENTRO da planilha que vai
+ * receber os cadastros. Apague qualquer outro código do projeto antes.
  * Passo a passo completo em COMO-CONFIGURAR.md (mesma pasta).
+ *
+ * A linha abaixo faz o Google pedir permissão só para ESTA planilha
+ * (e não para todas as planilhas da conta):
+ * @OnlyCurrentDoc
  */
 
-// Planilha do Connect que recebe os cadastros
-// https://docs.google.com/spreadsheets/d/17X4bIScqwTJ5QqkNMVWToYNnEuVQ7tHjnIRvVqRZagQ/edit
-const PLANILHA_ID = '17X4bIScqwTJ5QqkNMVWToYNnEuVQ7tHjnIRvVqRZagQ';
-
-// Aba onde as linhas entram (é criada sozinha, com cabeçalho, se não existir)
+// Aba onde as linhas entram. É criada sozinha, com cabeçalho, se não existir.
+// Nenhuma outra aba da planilha é lida, alterada ou apagada.
 const ABA = 'Cadastros';
 const COLUNAS = ['Recebido em', 'Nome', 'Data de nascimento', 'Idade', 'WhatsApp', 'Área de interesse'];
 
@@ -23,7 +25,7 @@ function doPost(e) {
     // Campo invisível do formulário: se veio preenchido, é robô.
     if (p.site) return resposta({ ok: true });
 
-    const planilha = SpreadsheetApp.openById(PLANILHA_ID);
+    const planilha = SpreadsheetApp.getActiveSpreadsheet();
     const aba = planilha.getSheetByName(ABA) || planilha.insertSheet(ABA);
 
     if (aba.getLastRow() === 0) {
@@ -41,15 +43,16 @@ function doPost(e) {
       limpar(p.area, 40),
     ]);
 
+    // Só responde "ok": nenhum dado da planilha é devolvido para o site.
     return resposta({ ok: true });
   } catch (err) {
-    return resposta({ ok: false, erro: String(err) });
+    return resposta({ ok: false });
   } finally {
     lock.releaseLock();
   }
 }
 
-// Abrir a URL do app no navegador mostra esta mensagem (bom pra testar).
+// Abrir a URL do app no navegador mostra só esta mensagem (bom pra testar).
 function doGet() {
   return resposta({ ok: true, info: 'Connect IBCB — planilha conectada.' });
 }

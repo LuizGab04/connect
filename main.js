@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window) {
 // URL do "App da Web" do Google Apps Script que grava na planilha.
 // Passo a passo em planilha/COMO-CONFIGURAR.md. Enquanto estiver vazia,
 // o formulário funciona mas os dados só aparecem no console do navegador.
-const PLANILHA_URL = '';
+const PLANILHA_URL = 'https://script.google.com/macros/s/AKfycbxXvRpDGSP5TZB6TiW6t9gwBpl5W263acSciPigvRgCZi2Eh-o04yK9yK4cNS9Wb4p_1A/exec';
 
 const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
@@ -115,7 +115,7 @@ Object.keys(rules).forEach((name) => {
 async function enviarCadastro(dados) {
   if (!PLANILHA_URL) {
     console.warn('Planilha ainda não configurada (PLANILHA_URL vazio). Cadastro:', dados);
-    return;
+    throw new Error('sem-planilha');
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
@@ -166,8 +166,10 @@ form.addEventListener('submit', async (e) => {
   try {
     await enviarCadastro(dados);
     mostrarSucesso();
-  } catch {
-    formErro.textContent = 'Não deu pra enviar agora. Confere sua internet e tenta de novo.';
+  } catch (err) {
+    formErro.textContent = err.message === 'sem-planilha'
+      ? 'O cadastro pelo site está fora do ar no momento. Chama a gente no Instagram @connect_ibcb!'
+      : 'Não deu pra enviar agora. Confere sua internet e tenta de novo.';
     button.disabled = false;
     button.innerHTML = textoOriginal;
   }
